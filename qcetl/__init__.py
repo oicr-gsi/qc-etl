@@ -5,6 +5,7 @@ import pandas
 from logging.handlers import RotatingFileHandler
 import shutil
 import sqlalchemy
+from pathlib import Path
 
 from qcetl.column import ColumnNames
 from qcetl.api import QCETLCache
@@ -361,6 +362,7 @@ def rebuild(args):
                 link_contents = os.path.join(path, os.readlink(latest_link))
                 if link_contents == target_file:
                     os.utime(target_file, None)
+                    Path(latest_input).touch()
                     print("OK", flush=True)  # Required for Shesmu
                     logger.info("Input already cached.")
                     return 0
