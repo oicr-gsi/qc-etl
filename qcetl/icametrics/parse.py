@@ -50,7 +50,9 @@ def parse_csv(filename: str) -> Dict:
         dictionary containing whose header values (from the third column) are listed in `row_in_csv`
     """
     columns = ["summary_type", "sample", "key", "val", "val_extra"]
-    df = pd.read_csv(filename, header=None, names=columns, keep_default_na=False)
+    df = pd.read_csv(
+        filename, header=None, names=columns, keep_default_na=False
+    )
     for filetype in row_in_csv:
         if filetype in filename:
             break
@@ -94,7 +96,9 @@ def load_sample_data(run: str, de_id: str, ica_dir: str) -> Dict:
     result_dict = {
         Column.MeanCovFull: calculate_mean_cov(ica_dir, de_id, "full"),
         Column.MeanCovSub: calculate_mean_cov(ica_dir, de_id),
-        Column.FailedRegionFull: calculate_mean_cov(ica_dir, de_id, "full", fail=True),
+        Column.FailedRegionFull: calculate_mean_cov(
+            ica_dir, de_id, "full", fail=True
+        ),
         Column.FailedRegionSub: calculate_mean_cov(ica_dir, de_id, fail=True),
     }
     for filetype in row_in_csv:
@@ -103,7 +107,9 @@ def load_sample_data(run: str, de_id: str, ica_dir: str) -> Dict:
         if not os.path.isfile(filepath):
             if filetype in optional_files:
                 continue
-            raise InvalidRecordError("Missing {} file: {}".format(filetype, filepath))
+            raise InvalidRecordError(
+                "Missing {} file: {}".format(filetype, filepath)
+            )
         result_dict |= parse_csv(filepath)
     return result_dict
 
@@ -148,21 +154,29 @@ def process_sample_data(data: Dict, de_id: str, sex: str) -> pd.DataFrame:
         Column.MeanCovSub: data.get(Column.MeanCovSub, np.nan),
         Column.FailedRegionFull: data.get(Column.FailedRegionFull, np.nan),
         Column.FailedRegionSub: data.get(Column.FailedRegionSub, np.nan),
-        Column.PctGenome: data.get("PCT of genome with coverage [  20x: inf)", np.nan),
+        Column.PctGenome: data.get(
+            "PCT of genome with coverage [  20x: inf)", np.nan
+        ),
         Column.UniCov: data.get(
             "Uniformity of coverage (PCT > 0.2*mean) over genome", np.nan
         ),
         Column.ObsSex: observed_sex,
         Column.Sex: sex,
-        Column.SexMatch: check_sex_match(sex, data.get("Ploidy estimation", np.nan)),
+        Column.SexMatch: check_sex_match(
+            sex, data.get("Ploidy estimation", np.nan)
+        ),
         Column.TotalReads: total_reads,
         Column.TotalClusters: total_reads / 2,  # paired-end
         Column.PctMapped: data.get("Mapped reads", np.nan),
         Column.PctUnique: data.get(
             "Number of unique reads (excl. duplicate marked reads)", np.nan
         ),
-        Column.PctDuplicate: data.get("Number of duplicate marked reads", np.nan),
-        Column.PctContamination: to_float(data.get("Estimated sample contamination"))
+        Column.PctDuplicate: data.get(
+            "Number of duplicate marked reads", np.nan
+        ),
+        Column.PctContamination: to_float(
+            data.get("Estimated sample contamination")
+        )
         * 100,  # DRAGEN reports contamination as a fraction (0.011 = 1.1%)
         Column.MeanInsertLength: data.get("Insert length: mean", np.nan),
         Column.MedInsertLength: data.get("Insert length: median", np.nan),

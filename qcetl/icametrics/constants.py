@@ -29,7 +29,7 @@ row_in_csv = {
     ],
 }
 
-# DRAGEN only writes cnv_metrics when CNV calling is enabled. 
+# DRAGEN only writes cnv_metrics when CNV calling is enabled.
 # Any other missing file rejects the record.
 optional_files = {"cnv_metrics"}
 

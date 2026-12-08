@@ -74,7 +74,9 @@ def calculate_mean_cov(pp_dir: str, name: str, val_type="sub", fail=False):
     )
     try:
         file_loc = [
-            loc for loc in file_locs if ("NM_filtered" in loc) == (val_type == "full")
+            loc
+            for loc in file_locs
+            if ("NM_filtered" in loc) == (val_type == "full")
         ][0]
     except Exception:
         return np.nan
@@ -82,7 +84,9 @@ def calculate_mean_cov(pp_dir: str, name: str, val_type="sub", fail=False):
     if fail:
         lines = open(file_loc, "r").readlines()
         avg_val = float(
-            re.sub("Failing intervals represent (.*)%.*", r"\1", lines[-1].rstrip())
+            re.sub(
+                "Failing intervals represent (.*)%.*", r"\1", lines[-1].rstrip()
+            )
         )
     else:
         df = pd.read_csv(os.path.join(file_loc), delimiter="\t")
