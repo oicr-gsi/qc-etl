@@ -74,9 +74,7 @@ def calculate_mean_cov(pp_dir: str, name: str, val_type="sub", fail=False):
     )
     try:
         file_loc = [
-            loc
-            for loc in file_locs
-            if ("NM_filtered" in loc) == (val_type == "full")
+            loc for loc in file_locs if ("NM_filtered" in loc) == (val_type == "full")
         ][0]
     except Exception:
         return np.nan
@@ -84,9 +82,7 @@ def calculate_mean_cov(pp_dir: str, name: str, val_type="sub", fail=False):
     if fail:
         lines = open(file_loc, "r").readlines()
         avg_val = float(
-            re.sub(
-                "Failing intervals represent (.*)%.*", r"\1", lines[-1].rstrip()
-            )
+            re.sub("Failing intervals represent (.*)%.*", r"\1", lines[-1].rstrip())
         )
     else:
         df = pd.read_csv(os.path.join(file_loc), delimiter="\t")
@@ -116,10 +112,10 @@ def check_sex_match(expected_sex: str, observed_sex: str) -> float:
 
     Any karyotype DRAGEN calls other than the expected one is a
     mismatch, including sex chromosome aneuploidies (e.g. XXY, X0).
-    If DRAGEN did not call a karyotype, the value is empty or NA and 
+    If DRAGEN did not call a karyotype, the value is empty or NA and
     there is nothing to compare.
 
-    The result is a float (qf) so that an undetermined comparison can be NaN 
+    The result is a float (qf) so that an undetermined comparison can be NaN
     (a boolean column cannot hold missing values).
 
     Args:
