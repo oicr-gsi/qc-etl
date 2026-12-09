@@ -7,7 +7,7 @@ class ICAMetricsCache(qcetl.common.Cache):
     def __init__(self):
         self.name = "icametrics"
         self.schema_versions = {
-            1: {
+            2: {
                 "icametrics": {
                     Column.PineryLimsID: "s",
                     Column.Run: "s",
@@ -16,13 +16,19 @@ class ICAMetricsCache(qcetl.common.Cache):
                     Column.MeanCovGenome: "qf",
                     Column.MeanCovFull: "qf",
                     Column.MeanCovSub: "qf",
-                    Column.FailedRegion: "qf",
+                    Column.FailedRegionFull: "qf",
+                    Column.FailedRegionSub: "qf",
                     Column.PctGenome: "qf",
                     Column.UniCov: "qf",
                     Column.Sex: "s",
                     Column.ObsSex: "s",
+                    Column.SexMatch: "qf",
+                    Column.TotalReads: "qf",
+                    Column.TotalClusters: "qf",
                     Column.PctMapped: "qf",
                     Column.PctUnique: "qf",
+                    Column.PctDuplicate: "qf",
+                    Column.PctContamination: "qf",
                     Column.MeanInsertLength: "qf",
                     Column.MedInsertLength: "qf",
                     Column.TiTvRatio: "qf",
@@ -32,7 +38,7 @@ class ICAMetricsCache(qcetl.common.Cache):
                 }
             }
         }
-        self.columns = {1: {"icametrics": Column}}
+        self.columns = {2: {"icametrics": Column}}
         self.input_format = {
             "project": "s",
             "run": "s",
@@ -41,12 +47,12 @@ class ICAMetricsCache(qcetl.common.Cache):
             "pinery_lims_id": "s",
             "run_dir": "s",
         }
-        self.primary_key = {1: {"icametrics": [Column.PineryLimsID]}}
-        self.input_key = {1: ("pinery_lims_id", Column.PineryLimsID)}
+        self.primary_key = {2: {"icametrics": [Column.PineryLimsID]}}
+        self.input_key = {2: ("pinery_lims_id", Column.PineryLimsID)}
 
     def parse_single_record(self, single_input, schema_version):
         return {
-            1: {
+            2: {
                 "icametrics": parse_record(
                     single_input["run"],
                     single_input["de_id"],
